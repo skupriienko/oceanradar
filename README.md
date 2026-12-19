@@ -44,7 +44,15 @@ errc = analyze_errc_canvas(
     [{"name": "CompA", "features": {"speed": 5.0, "bloat": 9.0}}],
 )
 outliers = scan_shoshin_outliers(
-    [{"id": "churn-1", "sentiment_score": -0.95, "severity": 0.92, "churn_risk": 0.9, "text": "timeout"}],
+    [
+        {
+            "id": "churn-1",
+            "sentiment_score": -0.95,
+            "severity": 0.92,
+            "churn_risk": 0.9,
+            "text": "timeout",
+        }
+    ],
     max_rate=0.05,
 )
 ```

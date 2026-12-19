@@ -1,4 +1,5 @@
 """Integration tests for oceanradar CLI and MCP server."""
+
 from __future__ import annotations
 
 import json
@@ -13,10 +14,12 @@ from oceanradar.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     canvas_file = tmp_path / "canvas.json"
     canvas_file.write_text(
-        json.dumps({
-            "our_profile": {"features": {"zero_deps": 9}},
-            "competitors": [{"name": "c", "features": {"legacy_ui": 8}}],
-        }),
+        json.dumps(
+            {
+                "our_profile": {"features": {"zero_deps": 9}},
+                "competitors": [{"name": "c", "features": {"legacy_ui": 8}}],
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["errc", str(canvas_file)]) == 0
@@ -27,7 +30,13 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     sho_file = tmp_path / "sho.json"
     sho_file.write_text(
-        json.dumps({"records": [{"id": "bad", "sentiment_score": -0.9, "severity": 0.9, "churn_risk": 0.9}]}),
+        json.dumps(
+            {
+                "records": [
+                    {"id": "bad", "sentiment_score": -0.9, "severity": 0.9, "churn_risk": 0.9}
+                ]
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["shoshin", str(sho_file)]) == 0
@@ -35,7 +44,9 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     luh_file = tmp_path / "luh.json"
     luh_file.write_text(
-        json.dumps({"messages": [{"id": "m1", "topic": "slo", "urgency": 0.9, "text": "SLO alert"}]}),
+        json.dumps(
+            {"messages": [{"id": "m1", "topic": "slo", "urgency": 0.9, "text": "SLO alert"}]}
+        ),
         encoding="utf-8",
     )
     assert cli_main(["luhmann", str(luh_file)]) == 0
@@ -43,12 +54,16 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     bundle_file = tmp_path / "bundle.json"
     bundle_file.write_text(
-        json.dumps({
-            "our_profile": {"features": {"zero_deps": 9}},
-            "competitors": [{"name": "c", "features": {"legacy_ui": 8}}],
-            "records": [{"id": "bad", "sentiment_score": -0.9, "severity": 0.9, "churn_risk": 0.9}],
-            "messages": [{"id": "m1", "topic": "slo", "urgency": 0.9, "text": "SLO alert"}],
-        }),
+        json.dumps(
+            {
+                "our_profile": {"features": {"zero_deps": 9}},
+                "competitors": [{"name": "c", "features": {"legacy_ui": 8}}],
+                "records": [
+                    {"id": "bad", "sentiment_score": -0.9, "severity": 0.9, "churn_risk": 0.9}
+                ],
+                "messages": [{"id": "m1", "topic": "slo", "urgency": 0.9, "text": "SLO alert"}],
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["radar", str(bundle_file)]) == 0
@@ -75,18 +90,20 @@ def test_mcp_protocol_and_tools() -> None:
     assert len(listed["result"]["tools"]) == 8
     assert len(TOOLS) == 8
 
-    call_res = handle_rpc_request({
-        "jsonrpc": "2.0",
-        "id": 3,
-        "method": "tools/call",
-        "params": {
-            "name": "blue_analyze_errc_canvas",
-            "arguments": {
-                "our_profile": {"features": {"zero_deps": 9}},
-                "competitors": [{"name": "c", "features": {"legacy_ui": 8}}],
+    call_res = handle_rpc_request(
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+                "name": "blue_analyze_errc_canvas",
+                "arguments": {
+                    "our_profile": {"features": {"zero_deps": 9}},
+                    "competitors": [{"name": "c", "features": {"legacy_ui": 8}}],
+                },
             },
-        },
-    })
+        }
+    )
     assert call_res is not None
     assert call_res["result"]["isError"] is False
     payload = json.loads(call_res["result"]["content"][0]["text"])

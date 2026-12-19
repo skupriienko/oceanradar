@@ -1,4 +1,5 @@
 """Pure-Python fallback parity engine for oceanradar."""
+
 from __future__ import annotations
 
 import math
@@ -84,11 +85,13 @@ def analyze_errc_canvas(
 
         sum_cos += cos
         sum_jaccard += jac
-        comp_sims.append({
-            "name": cname,
-            "cosine_similarity": round(cos, 4),
-            "jaccard_similarity": round(jac, 4),
-        })
+        comp_sims.append(
+            {
+                "name": cname,
+                "cosine_similarity": round(cos, 4),
+                "jaccard_similarity": round(jac, 4),
+            }
+        )
 
     comp_count = len(comp_profiles)
     mean_cos = (sum_cos / comp_count) if comp_count > 0 else 0.0
@@ -101,7 +104,9 @@ def analyze_errc_canvas(
 
     for k in sorted_keys:
         our_v = our_feats.get(k, 0.0)
-        comp_avg = (sum(f.get(k, 0.0) for _, f in comp_profiles) / comp_count) if comp_count > 0 else 0.0
+        comp_avg = (
+            (sum(f.get(k, 0.0) for _, f in comp_profiles) / comp_count) if comp_count > 0 else 0.0
+        )
         if comp_avg >= 6.0 and our_v == 0.0:
             eliminate.append(k)
         elif our_v > 0.0 and comp_avg >= 7.0 and abs(our_v - comp_avg) <= 1.5:

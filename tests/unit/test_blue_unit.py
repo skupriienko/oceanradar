@@ -1,4 +1,5 @@
 """Unit and Rust/Python parity tests for oceanradar."""
+
 from __future__ import annotations
 
 import pytest
@@ -26,9 +27,9 @@ def test_rust_python_parity_all_engines() -> None:
         {"name": "CompA", "features": {"legacy_ui": 8, "zero_deps": 0, "rust_core": 2}},
         {"name": "CompB", "features": {"legacy_ui": 7, "zero_deps": 0}},
     ]
-    assert _strip_backend(analyze_errc_canvas(our_profile, competitors, backend="rust")) == _strip_backend(
-        analyze_errc_canvas(our_profile, competitors, backend="python")
-    )
+    assert _strip_backend(
+        analyze_errc_canvas(our_profile, competitors, backend="rust")
+    ) == _strip_backend(analyze_errc_canvas(our_profile, competitors, backend="python"))
 
     records = [
         {"id": f"ok_{i}", "sentiment_score": 0.8, "severity": 0.1, "churn_risk": 0.1}

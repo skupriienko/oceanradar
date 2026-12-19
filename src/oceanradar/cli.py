@@ -1,4 +1,5 @@
 """Command-line interface for oceanradar (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -36,11 +37,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_errc = sub.add_parser("errc", help="Analyze competitor crowding and synthesize ERRC differentiation")
+    p_errc = sub.add_parser(
+        "errc", help="Analyze competitor crowding and synthesize ERRC differentiation"
+    )
     p_errc.add_argument("input_json", type=Path)
     p_errc.add_argument("--json", action="store_true")
 
-    p_sho = sub.add_parser("shoshin", help="Isolate rare under-2-percent high-severity negative/churn outliers")
+    p_sho = sub.add_parser(
+        "shoshin", help="Isolate rare under-2-percent high-severity negative/churn outliers"
+    )
     p_sho.add_argument("input_json", type=Path)
     p_sho.add_argument("--max-rate", type=float, default=0.02)
     p_sho.add_argument("--severity-threshold", type=float, default=0.75)
@@ -62,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("input_json", type=Path)
     p_diff.add_argument("--json", action="store_true")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or Commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or Commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
     p_lic.add_argument("--json", action="store_true")
 

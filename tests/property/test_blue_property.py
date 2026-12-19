@@ -1,4 +1,5 @@
 """Hypothesis property tests for oceanradar."""
+
 from __future__ import annotations
 
 from hypothesis import given
@@ -37,7 +38,10 @@ def test_errc_bounds(a: float, b: float) -> None:
     )
 )
 def test_shoshin_bounds(items: list[tuple[float, float]]) -> None:
-    recs = [{"id": f"r{i}", "sentiment_score": s, "severity": v, "churn_risk": v} for i, (s, v) in enumerate(items)]
+    recs = [
+        {"id": f"r{i}", "sentiment_score": s, "severity": v, "churn_risk": v}
+        for i, (s, v) in enumerate(items)
+    ]
     res = scan_shoshin_outliers(recs, backend="python")
     assert 0.0 <= res["outlier_rate"] <= 1.0
     assert -1.0 <= res["mean_sentiment"] <= 1.0

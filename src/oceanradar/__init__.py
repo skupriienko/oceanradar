@@ -1,4 +1,5 @@
 """oceanradar: Zero-dependency ERRC, Shoshin outlier, and Luhmann autopoiesis radar."""
+
 from __future__ import annotations
 
 from .engine import (
