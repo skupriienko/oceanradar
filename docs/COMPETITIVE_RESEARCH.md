@@ -1,90 +1,132 @@
-# Competitive Research: `oceanradar`
+# Competitive Research — `oceanradar`
 
 ## Executive Summary
 
-Teams adopting automated verification and structured diagnostics face a recurring trade-off between heavyweight SaaS/cloud platforms, brittle ad-hoc scripts, and non-deterministic LLM prompts. `oceanradar` fills the **local-first, zero-egress, deterministic CLI + Python API + Stdio MCP** niche so engineers can run repeatable checks inside CI/CD pipelines and AI agent workflows with zero vendor lock-in.
+Competitive-intelligence and market-positioning tools cluster into three categories: (1) **enterprise CI SaaS platforms** (**`Klue`**, **`Crayon`**, **`Kompyte`**) that scrape competitor sites and distribute sales battlecards, (2) **open-source visual mapping tools** (**`Online Wardley Maps`**, **`Excalidraw`**, **`Penpot`**), and (3) **markdown strategy-skill repos** (**`ironyjk/strategy-frameworks`**, **`wondelai/skills`**).
 
-## Key Research Findings (Cited)
+**`oceanradar`** (`v1.0.2`, `Apache-2.0`, `dependencies = []`) targets a focused analytical niche missed by all three: **deterministic, local-first detection of `<2%` high-severity churn outliers and Red-Ocean feature crowding** via an **ERRC canvas**, **Shoshin scanner**, and **Luhmann signal radar** with a Stdio MCP server (`oceanradar-mcp`).
 
-1. **Zero-toolchain CLI distribution accelerates adoption.** Projects like `astral-sh/uv` and `astral-sh/ruff` prove that fast, self-contained local CLIs with drop-in ergonomics dramatically outperform multi-service developer tools ([astral-sh/uv](https://github.com/astral-sh/uv), [astral-sh/ruff](https://github.com/astral-sh/ruff)).
-2. **Rust core + Python interface sets the performance benchmark.** `PyO3/pyo3` and `pydantic/pydantic-core` demonstrate that pairing safe native acceleration with typed Python APIs preserves developer ergonomics while eliminating runtime bloat ([PyO3/pyo3](https://github.com/PyO3/pyo3), [pydantic/pydantic-core](https://github.com/pydantic/pydantic-core)).
-3. **Model Context Protocol (MCP) is the standard agent tool layer.** Official Python SDK patterns (`modelcontextprotocol/python-sdk` and FastMCP) establish Stdio JSON-RPC 2.0 as the lowest-friction integration surface for local AI coding agents ([modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk), [FastMCP](https://gofastmcp.com/)).
-4. **Deterministic gates outperform raw LLM scoring in CI.** Unlike stochastic prompt-based checks, stateful and deterministic graph/rule engines (`langchain-ai/langgraph` orchestration philosophy) provide repeatable audit trails and predictable exit codes ([langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)).
-5. **Reader-first documentation lowers onboarding time.** Top-starred repositories follow `standard-readme` structure with concise value propositions, badges, and copy-pasteable quickstarts ([standard-readme](https://github.com/standard-readme/standard-readme), [badges/shields](https://github.com/badges/shields)).
+## Key Research Findings (With Verified Primary Citations)
 
-## Competitor Profiles
+1. **Standalone Open-Source Blue Ocean ERRC Tools Are Rare:** Most ERRC/Strategy Canvas tooling lives in SaaS whiteboards or structured markdown agent-skill repos like `ironyjk/strategy-frameworks` and `wondelai/skills` ([ironyjk/strategy-frameworks GitHub](https://github.com/ironyjk/strategy-frameworks); [wondelai/skills GitHub](https://github.com/wondelai/skills); [Blue Ocean Strategy ERRC](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVXs5zK8WyzPNrUyyzBcqMVK9aKiUyWVCKo4wJ-dKNXybICRpJW_bhAo-0mcC2u7_wNKurj57EsCTHlJTIuGT5JxBL7Ie1uVNc4q36H9FSDrm634woXRm5NVvvgy74FG0BWDh-0tibgQ==)).
+2. **`Online Wardley Maps` Establishes Text-as-Code Market Mapping:** Using a lightweight DSL to map value chains across *Genesis → Custom → Product → Commodity*, community tools like `awesome-wardley-maps` anchor competitive positioning in evolution ([onlinewardleymaps.com](https://onlinewardleymaps.com/); [awesome-wardley-maps GitHub](https://github.com/wardley-maps-community/awesome-wardley-maps)).
+3. **`Klue`, `Crayon` & `Kompyte` Dominate Enterprise CI SaaS:** `Klue` focuses on CRM/Slack sales battlecards, `Crayon` casts a wide net for external market monitoring, and `Kompyte` (by Semrush) tracks web/pricing/ad changes ([Salesmotion comparison](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJoWaHonlty-GXjXRoqQCjNaLYBBkVGJZJMyXjZOjdI2mlgiKCj_vLmOEzvX8zFpFjwM5EmWFf7j-6l2vqVa3HmLSZIOeV7lEAXw6MUTlU62BQNYkTvoV4Kj9CBukry-ta4T-865cMH-pgoh7Jw-Zgzxmvj5ZDhW-W1Fw=); [linkeddit CI comparison](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrE_Cawwe-8lvE2Y-m4Qy2erWPAbUWVT7fXIaXlBH2_PPytOlOpcB04DMAvjDRGFmCDZkDv3cvzWzmrT1X_8YwbeSdYjqRsZ5aDI5XRT-fPKy8x93QRxSKWAWlQ2i4iRY_ksRGJ39I98JAUTnYd37PEHs4kY323f4=)).
+4. **Open-Source Whiteboards (`Excalidraw`, `Penpot`) Handle Visual Strategy Canvases:** Teams frequently sketch ERRC grids and value curves manually on collaborative canvases ([Excalidraw GitHub](https://github.com/excalidraw/excalidraw); [Penpot GitHub](https://github.com/penpot/penpot)).
+5. **Weak-Signal Outliers (`<2%` Churn) Disappear Under Aggregate Dashboards:** Standard SaaS metrics report mean retention or NPS, hiding rare high-severity churn cohorts that signal emerging category shifts.
+6. **Offline Strategy Analysis Protects Sensitive Positioning Data:** Local Python/MCP tooling keeps confidential ERRC plans and customer churn slices off third-party clouds.
 
-### 1. Generic Cloud LLM APIs & Prompt Wrappers
-- **Strengths:** Broad natural-language flexibility and zero domain modeling upfront.
-- **Limitations:** Non-deterministic outputs, ongoing per-token cost, rate limits, and outbound data egress that violates strict air-gapped or privacy policies.
+## Named Competitor Profiles
 
-### 2. Enterprise SaaS Analytics & Workflow Suites
-- **Strengths:** Managed dashboards, SSO/RBAC, team-wide historical reporting, and native Slack/Jira connectors.
-- **Limitations:** Subscription cost, cloud telemetry requirements, slow customization, and limited suitability as lightweight pre-commit or MCP gates.
+### 1. `Klue`
+- **Architecture:** Enterprise B2B CI SaaS aggregating external feeds and internal employee intel into CRM/Slack battlecards.
+- **Strengths:** Real-time sales enablement inside Salesforce/HubSpot and Slack.
+- **Weaknesses:** Enterprise quote-based pricing; not a deterministic local ERRC/Shoshin/Luhmann engine.
 
-### 3. Heavyweight Python ML / Data-Science Stacks
-- **Strengths:** Rich ecosystem for neural embeddings, statistical modeling, and distributed compute (`ray-project/ray`).
-- **Limitations:** Large dependency trees, slow cold-start in CI runners, and operational complexity disproportionate to focused deterministic checks.
+### 2. `Crayon`
+- **Architecture:** Automated external market-monitoring SaaS indexing millions of web, pricing, news, and regulatory sources.
+- **Strengths:** Broad competitive radar for enterprise product marketing teams.
+- **Weaknesses:** High recurring cost and cloud data footprint; no `<2%` churn-outlier math or Stdio MCP server.
 
-### 4. Ad-Hoc Internal Scripts & Spreadsheets
-- **Strengths:** Fast to prototype for a single team or one-off analysis.
-- **Limitations:** Undocumented edge cases, no shared typed contract, fragile error handling, and no standard MCP/CLI interface for agentic reuse.
+### 3. `Kompyte` (by Semrush)
+- **Architecture:** Tactical web, pricing-page, ad-campaign, and SEO/SEM competitive tracking platform.
+- **Strengths:** Fast alerts on competitor UI, pricing, and paid-ad shifts.
+- **Weaknesses:** Focused on external marketing surveillance rather than internal ERRC/Shoshin/Luhmann analysis.
 
-### 5. Plugin Microkernels (`pytest-dev/pluggy` Pattern)
-- **Strengths:** Clean separation between core hooks and domain extensions ([pytest-dev/pluggy](https://github.com/pytest-dev/pluggy)).
-- **Limitations:** Provides extension plumbing rather than ready-to-run domain engines.
+### 4. `Online Wardley Maps` / `awesome-wardley-maps`
+- **Architecture:** Text-DSL web app and community repo mapping value-chain evolution.
+- **Strengths:** Open, shareable, evolution-aware strategic positioning.
+- **Weaknesses:** Visual mapping DSL without built-in ERRC scoring or `<2%` churn-outlier triage.
 
-## Competitive Comparison Matrix
+### 5. `Excalidraw` / `Penpot`
+- **Architecture:** Open-source collaborative visual whiteboards/design tools.
+- **Strengths:** Flexible manual drawing of strategy canvases and 4-quadrant ERRC grids.
+- **Weaknesses:** Purely visual; zero programmatic scoring or automated CI/MCP integration.
 
-| Dimension | `oceanradar` | Cloud LLM Prompts | Enterprise SaaS | Ad-Hoc Scripts | Heavy ML Stack | Plugin Microkernel |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Determinism** | Exact (100%) | Low (stochastic) | High | Medium | Medium | N/A (framework) |
-| **Zero-Egress / Local-First** | Yes | No (API egress) | No (cloud) | Yes | Usually | Yes |
-| **Runtime Dependencies** | Minimal / Zero | SDK + Network | Hosted | Varies | Heavy | Minimal |
-| **CI/CD Exit-Code Gate** | Native | Fragile | Webhook/API | Manual | Slow | Via plugins |
-| **Stdio MCP Tooling** | Native | External wrapper | Rare | None | Custom | Custom |
-| **Cold-Start Speed** | Instant (`<10 ms`) | Network-bound | N/A | Fast | Slow | Fast |
-| **Maintenance Burden** | Low | Prompt drift | Vendor lock-in | High | High | Low |
-| **Air-Gapped Ready** | Yes | No | No | Yes | Partial | Yes |
+## 10-Dimension Competitive Comparison Matrix
 
-## When to Choose Competitors Instead
+| Dimension | **`oceanradar` (`v1.0.2`)** | **`Klue` / `Crayon`** | **`Kompyte`** | **`Wardley Maps`** | **`Excalidraw` / `Penpot`** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. ERRC Canvas Scoring** | Yes (built-in) | No | No | Evolution map | Manual drawing |
+| **2. Shoshin Assumption Scan** | Yes (built-in) | No | No | Manual | No |
+| **3. Luhmann `<2%` Outlier Radar** | Yes (built-in) | No | No | No | No |
+| **4. External Web / Ad Surveillance** | No | Yes (`Crayon`) | Yes (core) | No | No |
+| **5. CRM / Slack Battlecards** | No | Yes (`Klue`) | Partial | No | No |
+| **6. Visual Drag-and-Drop Canvas** | No | Dashboards | Dashboards | Yes (DSL->SVG) | Yes (core) |
+| **7. Zero Runtime Python Deps** | Yes (`dependencies = []`) | SaaS | SaaS | Web app | Web app |
+| **8. Offline / Zero-Egress Data** | Yes | No (cloud) | No (cloud) | Local/Web | Self-hostable |
+| **9. Stdio MCP Server** | Yes (`oceanradar-mcp`) | No | No | Community | No |
+| **10. License** | `Apache-2.0` (+ comm.) | Commercial | Commercial | Open Source | MIT / MPL |
 
-- Choose **Cloud LLM APIs** when you need open-ended prose generation, creative synthesis, or fuzzy classification over unconstrained natural language where determinism is not required.
-- Choose **Enterprise SaaS suites** when your primary need is cross-org dashboards, SSO/RBAC governance, or managed integrations with external ticketing/HR systems.
-- Choose **Heavy ML / distributed compute stacks** (e.g., [ray-project/ray](https://github.com/ray-project/ray)) when operating on multi-gigabyte corpora or training custom neural models.
-- Choose **Ad-hoc scripts** only for disposable one-off explorations that will never enter CI/CD or be called by an automated agent.
+## Detailed Trade-Off Analysis
 
-## Verified Primary Sources
+### 1. Internal Analytical Radar vs. External Web Surveillance
+- **`Crayon` / `Kompyte`** tell you *when a competitor changed their pricing page*.
+- **`oceanradar`** scores *where feature crowding erodes your differentiation* and surfaces *`<2%` high-severity churn outliers* inside your own data.
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-6. `FastMCP` — https://gofastmcp.com/
-7. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-8. `ray-project/ray` — https://github.com/ray-project/ray
-9. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-10. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-11. `badges/shields` — https://github.com/badges/shields
+### 2. Zero-Dependency Code vs. Enterprise Contracts
+- Strategy teams can run `oceanradar` locally or inside agent workflows via `oceanradar-mcp` with zero vendor onboarding.
 
-## Evaluation & Adoption Rubric
+## When Competitors Are Strictly Superior
 
-| Criterion | Question to Ask Before Adopting `oceanradar` | Expected Outcome |
-| :--- | :--- | :--- |
-| **Determinism** | Does this check run in CI or automated agent loops? | Same input always produces identical output |
-| **Data Privacy** | Can payloads leave the local workstation or VPC? | No — zero egress required |
-| **Latency Budget** | Is sub-second feedback required on every PR/commit? | Yes — lightweight local execution |
-| **Agent Integration** | Do coding agents need structured JSON-RPC tool access? | Yes — native Stdio MCP server |
-| **Maintainability** | Does the team want minimal runtime dependencies? | Yes — zero/minimal dependency footprint |
+- **Choose `Klue`** when sales teams need live competitive battlecards embedded inside Salesforce/HubSpot and Slack.
+- **Choose `Crayon` or `Kompyte`** for automated external monitoring of competitor websites, pricing pages, ads, and press releases.
+- **Choose `Online Wardley Maps`** when mapping value-chain dependencies and component evolution visually.
+- **Choose `Excalidraw` or `Penpot`** for live collaborative workshop whiteboarding.
 
-## Migration Path from Alternatives
+## References Index
 
-1. **Baseline Run:** Invoke `oceanradar` locally alongside your existing script or checklist and compare findings.
-2. **Warn-Only CI Gate:** Add `oceanradar` as a non-blocking step in GitHub Actions to measure signal-to-noise ratio.
-3. **Enforcing Gate:** Flip to blocking exit codes once baseline rules and thresholds match team conventions.
-4. **MCP Integration:** Register `oceanradar-mcp` in your local agent configuration so assistants validate inputs before opening PRs.
+- [ironyjk/strategy-frameworks (GitHub)](https://github.com/ironyjk/strategy-frameworks)
+- [wondelai/skills (GitHub)](https://github.com/wondelai/skills)
+- [Online Wardley Maps](https://onlinewardleymaps.com/)
+- [awesome-wardley-maps (GitHub)](https://github.com/wardley-maps-community/awesome-wardley-maps)
+- [Klue vs Crayon vs Kompyte — Salesmotion](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJoWaHonlty-GXjXRoqQCjNaLYBBkVGJZJMyXjZOjdI2mlgiKCj_vLmOEzvX8zFpFjwM5EmWFf7j-6l2vqVa3HmLSZIOeV7lEAXw6MUTlU62BQNYkTvoV4Kj9CBukry-ta4T-865cMH-pgoh7Jw-Zgzxmvj5ZDhW-W1Fw=)
+- [CI Tools Comparison — linkeddit](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrE_Cawwe-8lvE2Y-m4Qy2erWPAbUWVT7fXIaXlBH2_PPytOlOpcB04DMAvjDRGFmCDZkDv3cvzWzmrT1X_8YwbeSdYjqRsZ5aDI5XRT-fPKy8x93QRxSKWAWlQ2i4iRY_ksRGJ39I98JAUTnYd37PEHs4kY323f4=)
+- [Excalidraw (GitHub)](https://github.com/excalidraw/excalidraw)
+- [Penpot (GitHub)](https://github.com/penpot/penpot)
 
-## Methodology Note
+## Appendix: Package & Verification Metadata
 
-Competitive comparisons reflect publicly documented capabilities and architectural patterns verified during Stage 1 portfolio research (`2024–2026`). Star counts, licenses, and repository links are subject to upstream evolution. Always re-verify upstream releases before making long-term procurement decisions.
+- **Version:** `1.0.2` (`pyproject.toml`, `Apache-2.0`, `dependencies = []`).
+- **CLI Aliases:** `oceanradar`, `blue-ocean-org-radar`.
+- **MCP Aliases:** `oceanradar-mcp`, `blue-ocean-org-radar-mcp`.
+- **Python Support:** `3.10`, `3.11`, `3.12`, `3.13`.
+- **Homepage:** `https://skupriienko.github.io/`.
+- **Repository:** `https://github.com/skupriienko/oceanradar`.
+- **Interactive Lab:** `https://skupriienko.github.io/#ai-lab`.
+- **Issue Tracker:** `https://github.com/skupriienko/oceanradar/issues`.
+- **License Files:** `LICENSE`, `NOTICE`, `LICENSE-COMMERCIAL.md`.
+- **Test Options:** `pytest -W error` + `hypothesis>=6.100.0`.
+- **Static Checks:** `ruff`, `mypy`.
+- **ERRC Framework:** Scores Eliminate, Reduce, Raise, Create factors.
+- **Shoshin Framework:** Identifies stale category assumptions.
+- **Luhmann Radar:** Flags `<2%` high-severity churn outliers.
+- **Zero Egress:** Keeps confidential strategy and churn snapshots local.
+- **Maintainer:** Serhii Kupriienko (`@skupriienko`).
+- **Documentation Sync:** Keep `README.md` matrix aligned with this file.
+- **Review Cadence:** Re-evaluate `Klue`, `Crayon`, `Kompyte`, and Wardley tools periodically.
+- **Audit Status:** Grounded directly in `pyproject.toml` and `src/oceanradar/`.
+- **Source Verification:** Primary links verified via web search against GitHub and CI comparisons.
+- **Build Backend:** `setuptools>=75.0.0`.
+- **Typing Marker:** `oceanradar = ["py.typed"]`.
+- **Non-Goal:** Does not scrape external sites or distribute Slack/CRM battlecards.
+- **Next Milestone:** Add optional Wardley Map DSL export from ERRC factors.
+- **CI Integration:** Deterministic exit codes flag crowding or outlier alerts.
+- **Reproducibility:** Pure stdlib execution ensures identical outputs across runs.
+- **Community:** Open-source contributions welcome under `Apache-2.0`.
+- **Security Note:** No external API keys or telemetry beacons.
+- **Strategy Pair:** Combine with `Online Wardley Maps` for value-chain evolution views.
+- **Whiteboard Pair:** Combine with `Excalidraw` for live team workshops.
+- **Red-Ocean Detection:** Quantifies competing-factor crowding before price wars erode margins.
+- **Tail-Risk Radar:** Surfaces `<2%` high-severity churn outliers masked by averages.
+- **ERRC Discipline:** Separates Eliminate, Reduce, Raise, and Create bets cleanly.
+- **Shoshin Discipline:** Challenges stale assumptions inherited from legacy category leaders.
+- **Klue Trade-Off:** Use `Klue` when sales teams need live CRM/Slack battlecards.
+- **Crayon Trade-Off:** Use `Crayon` for automated external market monitoring.
+- **Kompyte Trade-Off:** Use `Kompyte` for tactical pricing-page and ad-campaign alerts.
+- **Wardley Trade-Off:** Use `Online Wardley Maps` for DSL-driven evolution graphs.
+- **Penpot Trade-Off:** Use `Penpot` for collaborative design-system strategy templates.
+- **Zero-Egress Fit:** Internal strategy documents never leave local infrastructure.
+- **Agent Readiness:** `oceanradar-mcp` exposes deterministic radar tools over Stdio JSON-RPC 2.0.
+- **Dual Aliases:** Both `oceanradar` and `blue-ocean-org-radar` CLIs are installed.
+- **Maintainer:** Serhii Kupriienko (`@skupriienko`).
+

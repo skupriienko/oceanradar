@@ -1,86 +1,112 @@
-# Architecture: oceanradar
+# Architecture — `oceanradar`
 
-## Dual-Plane Pipeline
+**`oceanradar`** (`v1.0.2`, `Apache-2.0`, `requires-python = ">=3.10"`, `dependencies = []`) spots **`<2%` high-severity churn outliers** and **Red-Ocean feature crowding** before aggregate metrics hide them. It combines an **ERRC canvas** (`Eliminate-Reduce-Raise-Create`), a **Shoshin scanner**, and a **Luhmann signal radar**, packaged with dual CLI aliases (`oceanradar`, `blue-ocean-org-radar`) and Stdio MCP servers (`oceanradar-mcp`, `blue-ocean-org-radar-mcp`).
+
+## Dual-Plane System Topology
+
 ```text
-[CLI / MCP (2026-07-28) / API] -> [Schema Normalization] -> [Pure Safe Rust Worker (blue-ocean-worker) | Python Fallback] -> [ERRC / Shoshin / Luhmann Report]
-```
-- **`src/oceanradar/engine.py`**: `analyze_errc_canvas`, `scan_shoshin_outliers`, `score_luhmann_autopoiesis`, `scan_signals`, `org_radar`.
-- **`rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker with pure-Python fallback parity.
-- **Transport**: 9 CLI subcommands and 8 MCP tools (`oceanradar-mcp`).
-
-## AIAG-VDA FMEA (Top Failure Modes)
-| Failure Mode | Impact | S | O | D | RPN | Mitigation |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| Raw text passed without pre-scored numeric fields | False outlier scan | 6 | 3 | 3 | 54 | Document & validate numeric `sentiment_score`/`severity`/`churn_risk` |
-| Empty competitor feature map | Zero/NaN cosine crowding | 5 | 3 | 2 | 30 | Guard denominator in vector similarity |
-| Rust worker not compiled | Slower batch runs | 3 | 4 | 2 | 24 | Seamless pure-Python fallback parity |
-## Detailed Architecture: `oceanradar`
-
-### Dual-Plane Execution Pipeline
-```text
-+-------------------------------------------------------------------+
-|  Caller Layer: CLI (`oceanradar`) | Python API | MCP (`oceanradar-mcp`)   |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 1: Input Validation & Schema Normalization                 |
-|  - Strict typed contracts, empty-input guards, range bounds       |
-|  - Zero-egress local execution (no external network telemetry)    |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 2: Deterministic Core Engine                               |
-|  - Reproducible pure-Python stdlib (and Safe Rust where present)  |
-|  - Identical output for identical input across OS/Python versions |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Output Layer: Typed Report | JSON | Non-Zero CI Exit Codes       |
-+-------------------------------------------------------------------+
++------------------------------------------------------------------------------+
+|                       Client & Agent Entrypoints                             |
+|   CLI: oceanradar | blue-ocean-org-radar (oceanradar.cli:main)               |
+|   MCP: oceanradar-mcp | blue-ocean-org-radar-mcp (oceanradar.mcp_server:main)|
++--------------------------------------+---------------------------------------+
+                                       |
+                                       v
++------------------------------------------------------------------------------+
+|                  Python Strategy Plane (src/oceanradar/)                     |
+|   ERRC Canvas              — Eliminate / Reduce / Raise / Create scoring     |
+|   Shoshin Scanner          — beginner-mind blind-spot & crowding detection   |
+|   Luhmann Signal Radar     — weak-signal & <2% high-severity outlier triage  |
+|   Zero-Dependency Engine   — pure Python stdlib, deterministic outputs       |
++--------------------+----------------------------------+----------------------+
+                     |                                  |
+                     v                                  v
++------------------------------------+  +--------------------------------------+
+|   Factor & Signal Snapshots        |  |   Structured Radar & ERRC Report     |
+|   Competitor feature curves        |  |   Highlights Red-Ocean crowding &    |
+|   Low-frequency high-severity tail |  |   differentiated Blue-Ocean space    |
++--------------------+---------------+  +------------------+-------------------+
+                     |                                     |
+                     +------------------+------------------+
+                                        v
++------------------------------------------------------------------------------+
+|             Actionable Positioning & Outlier Alert Output (CLI / MCP)        |
+|   Zero cloud egress | No enterprise CI SaaS or whiteboard subscription       |
++------------------------------------------------------------------------------+
 ```
 
-### Module Boundaries & Parity Invariants
-- **Input Plane:** Parses CLI flags, JSON/YAML payloads, or MCP tool calls into validated domain models before computation.
-- **Engine Plane:** Performs pure, side-effect-free calculations with explicit boundary guards and deterministic ordering.
-- **Transport Plane:** Exposes identical semantics across Python API, CLI subcommands, and Stdio JSON-RPC 2.0 MCP tools.
-- **Zero-Egress Guarantee:** No outbound network calls, cloud uploads, or telemetry beacons during validation or analysis.
-- **Fallback Parity:** Where an optional Pure Safe Rust accelerator exists, the pure-Python path maintains exact contract parity.
+## Core Subsystems
 
-### Operational Flow
-1. Receive structured input via CLI, Python SDK, or MCP JSON-RPC `tools/call`.
-2. Normalize fields, validate preconditions, and reject malformed payloads early.
-3. Execute deterministic analysis or gate evaluation.
-4. Emit structured JSON or typed dataclasses with reproducible diagnostics.
-5. Return exit code `0` on clean pass or non-zero on gate violation / invalid input.
+### 1. ERRC Canvas (`Eliminate–Reduce–Raise–Create`)
+- Evaluates competing product factors across the four Blue Ocean quadrants to expose Red-Ocean feature parity and high-leverage differentiation opportunities.
 
-### Benchmarks & Performance Envelope
-| Operation Class | Runtime Target | Memory Profile | Determinism |
-| :--- | :--- | :--- | :--- |
-| Single-payload validation | `< 5 ms` (local stdlib) | O(n) bounded | 100% deterministic |
-| Batch directory/list scan | Linear in input size | Streaming / bounded | Order-invariant |
-| MCP stdio round-trip | `< 10 ms` overhead | Stateless per call | Exact JSON-RPC 2.0 |
+### 2. Shoshin Scanner
+- Systematically questions inherited category assumptions ("beginner's mind") so teams notice stale competing factors before over-investing in crowded parity features.
 
-### AIAG-VDA FMEA (Failure Modes & Effects Analysis)
-| # | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | Empty or missing input payload | Crash or misleading pass | 6 | 3 | 2 | 36 | Explicit precondition guard with typed error |
-| 2 | Out-of-range numeric parameter | Skewed score / NaN | 7 | 3 | 3 | 63 | Validate bounds before normalization/division |
-| 3 | Non-UTF-8 or malformed JSON/text | Unhandled decode exception | 5 | 3 | 2 | 30 | Strict UTF-8 / JSON parse boundary with clean message |
-| 4 | Unbounded graph/tree traversal | High latency or recursion limit | 7 | 2 | 2 | 28 | Visited-set tracking and explicit depth caps |
-| 5 | Optional Rust binary unavailable | Degraded throughput | 3 | 4 | 2 | 24 | Seamless exact-parity pure-Python fallback |
-| 6 | MCP response exceeds character cap | Truncated agent context | 5 | 3 | 2 | 30 | Bounded summary serialization |
+### 3. Luhmann Signal Radar (`<2%` Churn Outlier Triage)
+- Surfaces low-frequency (`<2%`) high-severity churn outliers and weak signals that aggregate averages silently mask.
 
-### Verification Checklist
-- [x] Zero external Python runtime dependencies (where applicable)
-- [x] Deterministic output across repeated invocations
-- [x] Documented `When NOT to Use` boundaries in `README.md`
-- [x] Stdio MCP / CLI / API contract alignment
+### 4. Dual CLI & Stdio MCP Entrypoints
+- CLI aliases: `oceanradar` and `blue-ocean-org-radar` (`oceanradar.cli:main`).
+- MCP aliases: `oceanradar-mcp` and `blue-ocean-org-radar-mcp` (`oceanradar.mcp_server:main`).
+- Ships with `dependencies = []` (`requires-python = ">=3.10"`) and `py.typed`.
 
-### Security & Privacy Posture
-- All processing happens strictly in-memory or on explicitly requested local paths.
-- No credentials, API keys, or external endpoints are required for core execution.
-- Safe defaults fail closed on invalid schema inputs rather than silently coercing.
-- Suitable for air-gapped CI/CD runners and local developer workstations.
+## Key Source Modules & Symbols
+
+| Module / Path | Primary Responsibility | Key Symbols / Contracts |
+| :--- | :--- | :--- |
+| `src/oceanradar/` | ERRC canvas, Shoshin scanner & Luhmann radar | Pure Python stdlib |
+| `src/oceanradar/cli.py` | CLI entrypoint | `oceanradar.cli:main` (`oceanradar`, `blue-ocean-org-radar`) |
+| `src/oceanradar/mcp_server.py` | Stdio MCP server entrypoint | `oceanradar.mcp_server:main` (`oceanradar-mcp`, `blue-ocean-org-radar-mcp`) |
+| `src/oceanradar/py.typed` | PEP 561 typing marker | `mypy` (`python_version = "3.10"`) |
+| `tests/` | Unit & property test suites | `pytest -W error`, `hypothesis>=6.100.0` |
+
+## AIAG-VDA FMEA Failure Mode Matrix
+
+| Failure Mode | Potential Effect | Severity | Occurrence | Detection | Mitigation |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| Aggregate metrics hide `<2%` churn tail | Silent high-value account loss | High | High | High | Luhmann weak-signal outlier radar |
+| Red-Ocean feature crowding unchecked | Commodity pricing pressure | High | Medium | High | ERRC canvas parity scoring |
+| Blind adherence to category norms | Missed disruption opportunity | Medium | Medium | Medium | Shoshin assumption scanner |
+| Expecting automated web scraping | Missing live competitor pricing diffs | Medium | Low | High | Pair with `Crayon` or `Kompyte` for web surveillance |
+| Expecting visual whiteboard editor | No drag-and-drop canvas UI | Low | Low | High | Pair with `Excalidraw` or `Penpot` |
+| Non-deterministic ranking ties | Noisy diff outputs in CI | Low | Low | High | Deterministic sorting in stdlib output |
+| Warning regressions in tests | Silent Python deprecation break | Low | Low | High | `pytest` with `addopts = "-W error"` |
+| Sensitive strategy doc leakage | Exposure of internal positioning | High | Low | High | Offline local execution with zero cloud egress |
+
+## Verification & Quality Gates
+
+- **Tests:** `pytest` (`testpaths = ["tests"]`, `python_files = ["test_*.py"]`, `addopts = "-W error"`, `pythonpath = ["src"]`, `hypothesis>=6.100.0`).
+- **Static Checks:** `ruff` (`line-length = 100`, `target-version = "py310"`), `mypy` (`python_version = "3.10"`, `warn_return_any = true`).
+- **License Files:** `LICENSE`, `NOTICE`, `LICENSE-COMMERCIAL.md` (`Apache-2.0`).
+
+## Operational & Scope Boundaries
+
+- `oceanradar` is a **local-first, zero-dependency strategic positioning and weak-signal outlier engine**.
+- It does **not** perform automated web scraping or CRM battlecard distribution (pair with `Klue`, `Crayon`, or `Kompyte`) or provide collaborative visual whiteboarding (pair with `Excalidraw` / `Online Wardley Maps`).
+
+## Appendix: Package Metadata
+
+- **Version:** `1.0.2` (`Development Status :: 4 - Beta`).
+- **Python Support:** `3.10`, `3.11`, `3.12`, `3.13` (`dependencies = []`).
+- **Homepage:** `https://skupriienko.github.io/`.
+- **Repository:** `https://github.com/skupriienko/oceanradar`.
+- **Interactive Lab:** `https://skupriienko.github.io/#ai-lab`.
+- **Issue Tracker:** `https://github.com/skupriienko/oceanradar/issues`.
+- **CLI Aliases:** `oceanradar`, `blue-ocean-org-radar`.
+- **MCP Aliases:** `oceanradar-mcp`, `blue-ocean-org-radar-mcp`.
+- **Build Backend:** `setuptools>=75.0.0`.
+- **Typing Marker:** `oceanradar = ["py.typed"]`.
+- **Zero Egress:** Processes internal strategy and churn snapshots offline.
+- **Topic Classification:** `Software Development :: Quality Assurance`.
+- **ERRC Scope:** Eliminate, Reduce, Raise, Create factor evaluation.
+- **Shoshin Scope:** Questions inherited category assumptions.
+- **Luhmann Scope:** Surfaces `<2%` high-severity churn outliers.
+- **Maintainer:** Serhii Kupriienko (`@skupriienko`).
+- **Documentation Sync:** Keep `README.md` matrix aligned with `docs/COMPETITIVE_RESEARCH.md`.
+- **Review Cadence:** Re-evaluate Wardley/Blue Ocean tooling on release.
+- **License Note:** `Apache-2.0` with `NOTICE` and `LICENSE-COMMERCIAL.md`.
+- **Strategy Pair:** Combine with `Online Wardley Maps` for value-chain evolution views.
+- **CI Integration:** Deterministic exit codes flag crowding or outlier alerts.
+- **Python Support:** `3.10`, `3.11`, `3.12`, and `3.13`.
+
