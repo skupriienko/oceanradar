@@ -11,7 +11,7 @@
 
 > Spot `<2%` high-severity churn outliers and Red-Ocean feature crowding before aggregate metrics hide them—ERRC strategy canvas, Shoshin outlier scanner, and Luhmann signal radar with a Pure Safe Rust core.
 
-## Why It Exists
+## The Problem Masked Churn Outliers & Red-Ocean Drift
 
 Aggregate sentiment averages and NPS scores routinely look healthy while `<2%` of high-severity customer failures silently drive churn. Meanwhile, product roadmaps drift into Red-Ocean feature parity with competitors. `oceanradar` quantifies competitor crowding via ERRC (Eliminate-Reduce-Raise-Create) vectors, isolates rare high-severity outliers, and distills the highest-urgency operational signal from cross-topic messages.
 
@@ -24,7 +24,11 @@ pip install "git+https://github.com/skupriienko/oceanradar.git"
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
+
+Deterministic `oceanradar` workflows and examples for **Quickstart** are documented below.
+
+### CLI
 
 Available subcommands: `errc`, `shoshin`, `luhmann`, `radar`, `scan-signals`, `diff-canvas`, `verify-license`, `benchmark`, `mcp`.
 
@@ -84,6 +88,16 @@ Add `oceanradar-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP
 - **`src/oceanradar/rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker (`blue-ocean-worker`) with pure-Python fallback parity.
 - **`src/oceanradar/cli.py` & `mcp_server.py`**: 9 CLI subcommands and 8 MCP tools (`protocolVersion: 2026-07-28`).
 - Full specification: [`docs/spec.md`](docs/spec.md).
+
+## Competitive Comparison Matrix
+
+| Capability | `oceanradar` | NPS / BI Dashboards | LLM Sentiment Pipelines |
+| :--- | :--- | :--- | :--- |
+| `<2%` Shoshin outlier isolation | Yes (Pure Safe Rust) | Masked by averages | Expensive & noisy |
+| ERRC Red-Ocean crowding score | Yes | Manual decks | Non-deterministic |
+| Zero-dependency local MCP | Yes (`oceanradar-mcp`) | No | Cloud API required |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## When NOT to Use
 
